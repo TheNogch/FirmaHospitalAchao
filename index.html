@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generador de Firmas - Hospital Comunitario de Achao</title>
+  <link rel="stylesheet" type="text/css" href="./style.css">
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script src="./main.js?v=1.1.0"></script>
+</head>
+<body>
+<header>
+  <h1>Generador de Firmas - Hospital Comunitario de Achao</h1>
+  <div class="sub">Toda la información que proporcione para la generación de la firma es de entera responsabilidad de quien la proporciona</div>
+</header>
+<main>
+  <section class="panel">
+    <h2>Datos</h2>
+
+    <div class="field">
+      <label class="label">Nombre y Apellidos</label>
+      <div class="row">
+        <input id="nombre" class="input" value="Nombre Apellido Apellido">
+        <div class="selcol"><div class="sublabel">Fuente</div><select id="font_nombre" class="fontsel">
+          <option value="heavy" selected>GobCL Heavy</option>
+          <option value="regular">GobCL Regular</option>
+          <option value="bold">GobCL Bold</option>
+          <option value="light">GobCL Light</option>
+        </select></div>
+        <div class="selcol"><div class="sublabel">Tamaño</div><select id="size_nombre" class="sizesel">
+          <option>20</option><option>22</option><option selected>24</option><option>26</option><option>28</option><option>30</option>
+        </select></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Cargo o Función</label>
+      <div class="row">
+        <input id="cargo1" class="input" value="Cargo o Función">
+        <div class="selcol"><div class="sublabel">Fuente</div><select id="font_cargo1" class="fontsel">
+          <option value="regular" selected>GobCL Regular</option>
+          <option value="bold">GobCL Bold</option>
+          <option value="heavy">GobCL Heavy</option>
+          <option value="light">GobCL Light</option>
+        </select></div>
+        <div class="selcol"><div class="sublabel">Tamaño</div><select id="size_cargo1" class="sizesel">
+          <option>12</option><option>14</option><option selected>15</option><option>16</option><option>17</option><option>18</option>
+        </select></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Departamento o Subdepartamento</label>
+      <div class="row">
+        <input id="cargo2" class="input" value="Departamento o Subdepartamento">
+        <div class="selcol"><div class="sublabel">Fuente</div><select id="font_cargo2" class="fontsel">
+          <option value="regular" selected>GobCL Regular</option>
+          <option value="bold">GobCL Bold</option>
+          <option value="heavy">GobCL Heavy</option>
+          <option value="light">GobCL Light</option>
+        </select></div>
+        <div class="selcol"><div class="sublabel">Tamaño</div><select id="size_cargo2" class="sizesel">
+          <option>12</option><option>14</option><option selected>15</option><option>16</option><option>17</option><option>18</option>
+        </select></div>
+      </div>
+    </div>
+
+    <!-- Institución fija -->
+    <div class="field">
+      <label class="label">Institución</label>
+      <div class="row">
+        <input id="servicio" class="input state-ok" value="Hospital Comunitario de Achao" readonly>
+        <div class="selcol"><div class="sublabel">Fuente</div><select id="font_servicio" class="fontsel">
+          <option value="regular" selected>GobCL Regular</option>
+          <option value="bold">GobCL Bold</option>
+          <option value="heavy">GobCL Heavy</option>
+          <option value="light">GobCL Light</option>
+        </select></div>
+        <div class="selcol"><div class="sublabel">Tamaño</div><select id="size_servicio" class="sizesel">
+          <option>15</option><option>16</option><option selected>17</option><option>18</option><option>19</option><option>20</option>
+        </select></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="label">Ciudad</label>
+        <div class="row">
+          <input id="ciudad" class="input" value="Achao">
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Dirección</label>
+        <div class="row">
+          <input id="direccion" class="input" value="Ernesto Riquelme #16">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="label">Contacto 1 (obligatorio)</label>
+        <div class="row">
+          <select id="c1_type" class="typesel">
+            <option value="Anexo" selected>Anexo</option>
+            <option value="Fono">Fono</option>
+            <option value="Celular">Celular</option>
+            <option value="Email">Email</option>
+          </select>
+          <input id="c1_value" class="input" value="657612" placeholder="Valor">
+        </div>
+        <div id="c1_hint" class="hint">Formato de email inválido.</div>
+      </div>
+      <div class="field">
+        <label class="label">Contacto 2 (opcional)</label>
+        <div class="row" style="width:100%">
+          <div class="row" style="gap:8px;align-items:center">
+            <select id="c2_type" class="typesel">
+              <option value="Anexo" selected>Anexo</option>
+              <option value="Fono">Fono</option>
+              <option value="Celular">Celular</option>
+              <option value="Email">Email</option>
+            </select>
+            <button id="c2_toggle" type="button" class="btn toggle on" aria-pressed="true">Mostrando</button>
+          </div>
+          <input id="c2_value" class="input" value="" placeholder="Valor" style="flex:1">
+        </div>
+        <div id="c2_hint" class="hint">Formato de email inválido.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Tipografía & tamaño para Detalles (Contactos/Dirección/Ciudad)</label>
+      <div class="row">
+        <div class="selcol"><div class="sublabel">Fuente</div><select id="font_detalles" class="fontsel">
+          <option value="regular" selected>GobCL Regular</option>
+          <option value="bold">GobCL Bold</option>
+          <option value="heavy">GobCL Heavy</option>
+          <option value="light">GobCL Light</option>
+        </select></div>
+        <div class="selcol"><div class="sublabel">Tamaño</div><select id="size_detalles" class="sizesel">
+          <option>12</option><option selected>14</option><option>15</option><option>16</option>
+        </select></div>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="btn primary" id="btnExport" disabled>Descargar Firma</button>
+      <button class="btn secondary" id="btnCopy" disabled>Copiar al portapapeles</button>
+    </div>
+  </section>
+
+  <section class="panel-preview">
+    <h2 style="font-size:15px;color:#0d3b66;margin:0 0 10px 0;">Vista previa</h2>
+    <div class="preview-wrap"><div id="sig"></div>
+      <div class="guide-outlook" style="line-height:1.45;border-top:1px dashed #d0d7de;margin-top:10px;padding-top:10px;">
+
+        <h3 style="margin:0 0 8px 0;">Crear y agregar una firma de correo electrónico en el nuevo Outlook</h3>
+        <ol style="margin:0 0 12px 18px;">
+          <li>Seleccione <strong>Configuración</strong>.</li>
+          <li>Seleccione <strong>Cuentas &gt; Firmas</strong>.</li>
+          <li>Si ha agregado más de una cuenta al nuevo Outlook, seleccione la cuenta a la que desea aplicar la firma de correo electrónico.</li>
+          <li>Seleccione <strong>Nueva firma</strong> y, después, asigne un nombre distinto.</li>
+          <li>En el cuadro de edición situado debajo del nuevo nombre, escriba la firma y, después, ajústela con la fuente, el color y los estilos para obtener la apariencia que desee.</li>
+          <li>Seleccione <strong>Guardar</strong> cuando haya terminado.</li>
+          <li>Con la nueva firma seleccionada en la lista, encima del cuadro de edición, vaya a <strong>Seleccionar firmas predeterminadas</strong> y elija si desea aplicar la firma a los mensajes nuevos y a las respuestas y reenvíos. O déjela en blanco y agregue la firma que desee al redactar un mensaje.</li>
+          <li>Seleccione <strong>Guardar</strong> de nuevo.</li>
+        </ol>
+        <h3 style="margin:12px 0 8px 0;">Agregar una firma al redactar un mensaje en el nuevo Outlook</h3>
+        <ol style="margin:0 0 8px 18px;">
+          <li>En Correo, seleccione <strong>Nuevo correo</strong>.</li>
+          <li>En el grupo <strong>Insertar</strong> de la pestaña <strong>Mensaje</strong>, seleccione <strong>Firma</strong>.</li>
+          <li>Elija una de las firmas guardadas para agregarla al mensaje.</li>
+        </ol>
+        <p style="margin:8px 0 0 0;">Para mas detalles de como realizarlo <a href="https://support.microsoft.com/es-es/office/crear-y-agregar-una-firma-de-correo-electr%C3%B3nico-en-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2" target="_blank" rel="noopener">Clic Aquí</a></p>
+      </div></div>
+  </section>
+</main>
+<footer>
+  <div class="footer-note">Hospital Comunitario de Achao</div>
+</footer>
+</body>
+</html>
